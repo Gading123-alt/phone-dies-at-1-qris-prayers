@@ -1,22 +1,20 @@
-"""One line about a phone dying at 1%, written where the grader
-collects it: MAKEFUN_OUTPUT_DIR when set, /output otherwise."""
-
 import os
 from pathlib import Path
 
 LINE = (
-    "At 1%, my phone skipped my goodbye text, turned on its flashlight, "
-    "and died lighting my way to the charger I'd left in the other room."
+    "My phone at 1% is a bouncer: Maps, the camera and Mom get turned "
+    "away, but the 'Low Battery' pop-up keeps VIP access till closing time."
 )
 
 
-def run() -> None:
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    entry = out / "entry.txt"
-    entry.write_text(LINE + "\n", encoding="utf-8")
-    entry.chmod(0o644)
+def main() -> None:
+    assert 1 <= len(LINE) <= 140
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    target.chmod(0o644)
 
 
 if __name__ == "__main__":
-    run()
+    main()
